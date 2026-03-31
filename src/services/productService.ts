@@ -1,5 +1,5 @@
 import { api } from './api'
-import type { Product, ProductsResponse } from '../types/product'
+import type { ProductsResponse } from '../types/product'
 
 export interface ProductQueryParams {
   search?: string
@@ -16,7 +16,7 @@ export const productService = {
     return data
   },
 
-  async getProductBySlug(slug: string): Promise<Product> {
+  async getProductBySlug(slug: string): Promise<any> {
     const { data } = await api.get(`/api/products/slug/${slug}`)
     return data
   },

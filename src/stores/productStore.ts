@@ -166,7 +166,12 @@ export const useProductStore = defineStore('products', {
 
       try {
         const response = await productService.getProductBySlug(slug)
-        this.currentProduct = response
+
+        this.currentProduct = response?.data ?? null
+
+        if (!this.currentProduct) {
+          this.currentProductError = 'No se encontró el producto.'
+        }
       } catch (error) {
         this.currentProduct = null
         this.currentProductError = 'No se pudo cargar el producto.'
